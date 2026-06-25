@@ -16,6 +16,7 @@ public class LoginPage extends PageObject {
     private static final By PASSWORD = By.cssSelector("[data-test='input-password']");
     private static final By LOGIN_BUTTON = By.cssSelector("[data-test='btn-login']");
     private static final By LOGIN_CARD = By.cssSelector("[data-test='login-card']");
+    private static final By LOGIN_ERROR = By.cssSelector("[data-test='login-error']");
 
     @Step("Abrir QA Store")
     public void openLoginPage() {
@@ -37,5 +38,10 @@ public class LoginPage extends PageObject {
         $(USERNAME).type(username);
         $(PASSWORD).type(password);
         $(LOGIN_BUTTON).click();
+    }
+
+    @Step("Verificar que se muestra el aviso de error de inicio de sesion")
+    public boolean errorIsVisible() {
+        return $(LOGIN_ERROR).waitUntilVisible().isVisible();
     }
 }

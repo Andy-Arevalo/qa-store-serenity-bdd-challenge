@@ -3,6 +3,7 @@ package com.curso.store.pages;
 import net.serenitybdd.annotations.Step;
 import net.serenitybdd.core.pages.PageObject;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 
 public class CatalogPage extends PageObject {
@@ -12,6 +13,25 @@ public class CatalogPage extends PageObject {
     private static final By SEARCH_INPUT = By.cssSelector("[data-test='input-search']");
     private static final By RESULTS_COUNT = By.cssSelector("[data-test='results-count']");
     private static final By PRODUCT_CARDS = By.cssSelector("[data-test='product-card']");
+    private static final By PRICE_MIN = By.cssSelector("[data-test='input-price-min']");
+    private static final By PRICE_MAX = By.cssSelector("[data-test='input-price-max']");
+    private static final By APPLY_FILTERS = By.cssSelector("[data-test='btn-apply-filters']");
+    private static final By SORT_SELECT = By.cssSelector("[data-test='select-sort']");
+    private static final By FIRST_PRODUCT_NAME = By.xpath(
+            "(//div[@data-test='product-card'])[1]//*[@data-test='product-name']"
+    );
+
+    private By categoryCheckboxFor(String category) {
+        return By.cssSelector("[data-test='checkbox-cat-" + category.toLowerCase() + "']");
+    }
+
+    private By wishlistToggleByName(String productName) {
+        return By.xpath(
+                "//div[@data-test='product-card']" +
+                "[.//*[@data-test='product-name' and normalize-space()=" + xpathLiteral(productName) + "]]" +
+                "//*[@data-test='btn-wishlist-toggle']"
+        );
+    }
 
     private By productCardByName(String productName) {
         return By.xpath(
@@ -81,6 +101,49 @@ public class CatalogPage extends PageObject {
     @Step("Abrir el carrito desde el encabezado")
     public void openCart() {
         $("[data-test='nav-cart']").click();
+    }
+
+    @Step("Filtrar por categoria")
+    public void filterByCategory(String category) {
+        $(categoryCheckboxFor(category)).click();
+    }
+
+    @Step("Definir rango de precio")
+    public void filterByPriceRange(String min, String max) {
+        $(PRICE_MIN).clear();
+        $(PRICE_MIN).type(min);
+        $(PRICE_MAX).clear();
+        $(PRICE_MAX).type(max);
+    }
+
+    @Step("Aplicar filtros del catalogo")
+    public void applyFilters() {
+        var button = $(APPLY_FILTERS);
+        ((JavascriptExecutor) getDriver()).executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});",
+                button
+        );
+        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", button);
+    }
+
+    @Step("Ordenar resultados por precio descendente")
+    public void sortByPriceDescending() {
+        $(SORT_SELECT).selectByValue("price-desc");
+    }
+
+    @Step("Leer el nombre del primer producto visible")
+    public String firstProductName() {
+        return $(FIRST_PRODUCT_NAME).getText();
+    }
+
+    @Step("Agregar el producto a favoritos")
+    public void addToWishlist(String productName) {
+        $(wishlistToggleByName(productName)).click();
+    }
+
+    @Step("Abrir la lista de favoritos desde el encabezado")
+    public void openWishlist() {
+        $("[data-test='nav-wishlist']").click();
     }
 
     private String xpathLiteral(String value) {

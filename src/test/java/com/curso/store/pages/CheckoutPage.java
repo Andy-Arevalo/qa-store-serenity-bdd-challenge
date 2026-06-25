@@ -20,6 +20,9 @@ public class CheckoutPage extends PageObject {
     private static final By STEP_3_PANEL = By.cssSelector("[data-test='step-3-panel']");
     private static final By REVIEW_ITEM_NAME = By.cssSelector("[data-test='review-item-name']");
     private static final By CONFIRM_ORDER = By.cssSelector("[data-test='btn-confirm-order']");
+    private static final By SHIPPING_PICKUP = By.cssSelector("[data-test='shipping-pickup']");
+    private static final By REVIEW_SHIPPING_METHOD = By.cssSelector("[data-test='review-shipping-method']");
+    private static final By REVIEW_SHIPPING_PRICE = By.cssSelector("[data-test='review-shipping-price']");
 
     @Step("Verificar que el checkout esta visible")
     public boolean isDisplayed() {
@@ -45,6 +48,21 @@ public class CheckoutPage extends PageObject {
     @Step("Continuar a revision del pedido")
     public void continueToReview() {
         $(NEXT_STEP_3).click();
+    }
+
+    @Step("Seleccionar metodo de envio: recoger en tienda")
+    public void selectPickupShipping() {
+        $(SHIPPING_PICKUP).click();
+    }
+
+    @Step("Leer el metodo de envio en revision del pedido")
+    public String reviewedShippingMethod() {
+        return $(REVIEW_SHIPPING_METHOD).getText();
+    }
+
+    @Step("Leer el costo de envio en revision del pedido")
+    public String reviewedShippingPrice() {
+        return $(REVIEW_SHIPPING_PRICE).getText();
     }
 
     @Step("Verificar que la revision del pedido esta visible")

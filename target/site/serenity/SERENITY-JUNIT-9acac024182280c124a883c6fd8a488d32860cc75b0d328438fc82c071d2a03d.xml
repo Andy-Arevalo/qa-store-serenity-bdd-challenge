@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="0" name="Compra desde catalogo filtrado y favoritos" skipped="0" tests="2" time="38.58" timestamp="2026-06-25 08:44:23"><testcase name="Comprador filtra auriculares, guarda un favorito y compra dos unidades"/><testcase name="Usuario bloqueado no puede iniciar sesion"/></testsuite>
